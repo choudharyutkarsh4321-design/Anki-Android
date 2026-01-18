@@ -106,6 +106,7 @@ class IncrementerNumberRangePreferenceCompat :
          */
         override fun onCreateDialogView(context: Context): View {
             val linearLayout = LinearLayout(context)
+            gravity=Gravity.CENTER
 
             incrementButton = Button(context)
             decrementButton = Button(context)
@@ -118,7 +119,7 @@ class IncrementerNumberRangePreferenceCompat :
                 LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT,
-                    1.0f,
+                    24f,
                 )
 
             incrementButton.setText(R.string.plus_sign)
@@ -188,7 +189,7 @@ class IncrementerNumberRangePreferenceCompat :
                     editText.error = getString(R.string.maximum_value_is, numberRangePreference.max)
                 }
                 ValidationResult.UNDERFLOW -> {
-                    incrementButton.isEnabled = true
+                    incrementButton.isEnabled =true
                     editText.error = getString(R.string.minimum_value_is, numberRangePreference.min)
                 }
                 ValidationResult.INVALID -> {
@@ -196,6 +197,7 @@ class IncrementerNumberRangePreferenceCompat :
                 }
                 ValidationResult.EMPTY -> {
                     // Empty input is invalid for submission, but doesn't warrant an error message yet
+                    positiveButton?.isEnabled=false
                 }
             }
         }
